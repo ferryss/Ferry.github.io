@@ -4,6 +4,35 @@
   
     
     <entry>
+      <title>RAG的chunk size选择</title>
+      <link href="/2026/09/27/RAG%E7%9A%84chunk-size%E9%80%89%E6%8B%A9/"/>
+      <url>/2026/09/27/RAG%E7%9A%84chunk-size%E9%80%89%E6%8B%A9/</url>
+      
+        <content type="html"><![CDATA[<h3 id="1-中文场景："><a href="#1-中文场景：" class="headerlink" title="1. 中文场景："></a>1. 中文场景：</h3><ol><li>事实问答（单知识点查询）：256 token 最优；<ul><li>128 token 太碎，中文容易丢失完整证据句，召回失败；</li><li>512 token 会混入无关信息，降低精准度。</li></ul></li><li>文本续写、长文档综合推理：512~1024 token 更好；<ul><li>需要保留完整逻辑链条，小块会割裂上下文。</li></ul></li><li><strong>中文多文档摘要任务</strong>：512 token 表现最优。</li></ol><blockquote><p>原文重点提醒：中文 token 消耗远高于英文，英文论文里 128token 的小 chunk，直接拿到中文会碎片化严重。</p></blockquote><p>基于 <a href="https://arxiv.org/html/2401.17043?_immersive_translate_auto_translate=1">https://arxiv.org/html/2401.17043?_immersive_translate_auto_translate=1</a></p><h3 id="2-英文场景"><a href="#2-英文场景" class="headerlink" title="2. 英文场景"></a>2. 英文场景</h3><blockquote><p>核心结论：</p><ol><li><strong>事实型简答（Fact QA，SQuAD 这类）</strong>：小 chunk 64~128 token 最优。用户问实体、参数、定义，需要精准定位一句话；chunk 大了混入无关文本，向量引入噪声，召回精度下降。</li><li><strong>长描述、技术文档、答案分散在多处（TechQA、NarrativeQA）</strong>：大 chunk 512~1024 token 更好。答案分布在连续多个句子，小块会把证据拆碎，召回的时候拿不到完整上下文。</li><li>还要匹配 Embedding 模型特性：有些 Embedding 模型（Stella）擅长长上下文，适合大 chunk；部分模型（Snowflake）适合细粒度实体匹配，适合小 chunk。</li><li>硬性约束：<strong>chunk 总 token 不能超过 embedding 模型上限</strong>。</li></ol></blockquote><p>原文一句话总结：最优 chunk size 不是固定值，由<strong>任务类型 + 文档形态 + embedding 模型</strong>三者共同决定。</p><p>基于 <a href="https://arxiv.org/html/2505.21700?_immersive_translate_auto_translate=1">https://arxiv.org/html/2505.21700?_immersive_translate_auto_translate=1</a></p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 技术分享 </category>
+          
+          <category> RAG </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> RAG </tag>
+            
+            <tag> chunk size </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>agent记忆架构</title>
       <link href="/2026/09/21/agent%E8%AE%B0%E5%BF%86%E6%9E%B6%E6%9E%84/"/>
       <url>/2026/09/21/agent%E8%AE%B0%E5%BF%86%E6%9E%B6%E6%9E%84/</url>
